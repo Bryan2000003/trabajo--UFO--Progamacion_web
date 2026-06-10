@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X Files - Clasificador Web de Evidencias OVNI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <canvas id="starsCanvas"></canvas>
+
+    <div class="interfaz">
+        <header>
+            <div class="hdr-izq">aliens</div>
+            <div class="hdr-mid">X files</div>
+            <div class="hdr-der"><a href="index.html">volver al mapa</a></div>
+        </header>
+
+        <main class="contenido">
+            <div class="titulo-aplicacion">
+                Clasificador Web de Evidencias OVNI
+            </div>
+
+            <section class="contenedor-seccion">
+                <form id="form-ovni">
+                    <div class="form-grupo">
+                        <label class="form-label" for="txtNombre">Nombre del reporte:</label>
+                        <input class="input-text" type="text" id="txtNombre" placeholder="Ej: Avistamiento en la ciudad del Alto" required>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label class="form-label" for="txtLugar">Lugar del avistamiento:</label>
+                        <input class="input-text" type="text" id="txtLugar" placeholder="Ej: La paz, Bolivia" required>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label class="form-label" for="numTestigos">Cantidad de testigos:</label>
+                        <input class="input-text" type="number" id="numTestigos" placeholder="Ej: 5" min="1" required>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label class="form-label">¿Existe video?</label>
+                        <div class="opciones-grupo">
+                            <label class="opcion-label"><input type="radio" name="radVideo" value="si" required> Sí</label>
+                            <label class="opcion-label"><input type="radio" name="radVideo" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label class="form-label">¿Existe imagen?</label>
+                        <div class="opciones-grupo">
+                            <label class="opcion-label"><input type="radio" name="radImagen" value="si" required> Sí</label>
+                            <label class="opcion-label"><input type="radio" name="radImagen" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label class="form-label">¿Fue detectado por radar?</label>
+                        <div class="opciones-grupo">
+                            <label class="opcion-label"><input type="radio" name="radRadar" value="si" required> Sí</label>
+                            <label class="opcion-label"><input type="radio" name="radRadar" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label class="form-label">¿Hay explicación científica probable?</label>
+                        <div class="opciones-grupo">
+                            <label class="opcion-label"><input type="radio" name="radCientifica" value="si" required> Sí</label>
+                            <label class="opcion-label"><input type="radio" name="radCientifica" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label class="form-label" for="txtDescripcion">Descripción breve:</label>
+                        <textarea class="textarea-short" id="txtDescripcion" placeholder="Describe los detalles del suceso." required></textarea>
+                    </div>
+
+                    <div class="form-grupo" style="text-align: center; margin-top: 30px;">
+                        <span class="form-label">Pre-Clasificación de Evidencia:</span>
+                        <div id="alerta-tiempo-real" class="puntaje-debil" style="font-size: 1.5rem; font-weight: bold; text-transform: uppercase; letter-spacing: 3px; margin-top: 5px; text-shadow: 0 0 10px rgba(255,255,255,0.2);">
+                            Evidencia Débil (0 pts)
+                        </div>
+                    </div>
+
+                    <div class="contenedor-botones">
+                        <button type="submit" class="boton-base boton-calcular">Calcular</button>
+                        <button type="button" class="boton-base boton-reiniciar" onclick="reiniciarClasificador()">Reiniciar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="seccion-resultado" class="contenedor-seccion">
+                <div class="titulo-resultado">Clasificación Generada</div>
+                <p class="res-dato">Reporte: <strong id="resNombre"></strong></p>
+                <p class="res-dato">Lugar: <strong id="resLugar"></strong></p>
+
+                <div class="res-puntaje-total">
+                    Puntaje Total: <span id="resPuntajeValor">0</span> pts<br>
+                    Clasificación: <span id="resNivel">---</span>
+                </div>
+                <p class="recomendacion" id="resRecomendacion"></p>
+            </section>
+        </main>
+
+        <footer>
+            <div class="ftr-contenedor">
+                <div class="ftr-izq">
+                    Nombre: <strong>Bryan Mamani Mamani</strong><br>
+                    CI: <strong>12671808</strong><br>
+                    Carrera: <strong>Informática</strong>
+                </div>
+                <div class="ftr-mid">Programación Web I</div>
+                <div class="ftr-der">
+                    Redes Sociales:
+                    <div class="ftr-sociales-links">
+                        <a href="https://www.youtube.com/watch?v=QDia3e12czc">Face</a>
+                        <a href="https://www.youtube.com/watch?v=QDia3e12czc">Insta</a>
+                        <a href="https://www.youtube.com/watch?v=QDia3e12czc">TikTok</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/fondo.js"></script>
+    <script src="js/clasificador.js"></script>
+</body>
+</html>
